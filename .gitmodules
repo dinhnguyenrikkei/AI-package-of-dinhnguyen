@@ -1,0 +1,30 @@
+[submodule "API/free-claude-code"]
+	path = API/free-claude-code
+	url = https://github.com/Alishahryar1/free-claude-code
+[submodule "Courses/ai-agents-for-beginners"]
+	path = Courses/ai-agents-for-beginners
+	url = https://github.com/microsoft/ai-agents-for-beginners
+[submodule "Courses/ai-for-beginners"]
+	path = Courses/ai-for-beginners
+	url = https://github.com/microsoft/ai-for-beginners
+[submodule "Courses/generative-ai-for-beginners"]
+	path = Courses/generative-ai-for-beginners
+	url = https://github.com/microsoft/generative-ai-for-beginners
+[submodule "Skills/anthropics-skills"]
+	path = Skills/anthropics-skills
+	url = https://github.com/anthropics/skills
+[submodule "Skills/antigravity-skills"]
+	path = Skills/antigravity-skills
+	url = https://github.com/guanyang/antigravity-skills
+[submodule "Skills/claude-skills"]
+	path = Skills/claude-skills
+	url = https://github.com/jeffallan/claude-skills
+[submodule "Skills/google-skills"]
+	path = Skills/google-skills
+	url = https://github.com/google/skills
+[submodule "Skills/ui-ux-pro-max-skill"]
+	path = Skills/ui-ux-pro-max-skill
+	url = https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+[submodule "Sources/html-anything"]
+	path = Sources/html-anything
+	url = https://github.com/nexu-io/html-anything
