@@ -25,6 +25,3 @@
 [submodule "Skills/ui-ux-pro-max-skill"]
 	path = Skills/ui-ux-pro-max-skill
 	url = https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
-[submodule "Sources/html-anything"]
-	path = Sources/html-anything
-	url = https://github.com/nexu-io/html-anything
