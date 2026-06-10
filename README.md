@@ -31,7 +31,121 @@ Dưới đây là bảng tổng hợp tất cả tài nguyên hiện có trong w
 
 ---
 
-## 2. Nguyên tắc vận hành dành cho tác nhân
+## 2. Định tuyến kỹ năng (Skill Router)
+
+Hệ thống sử dụng các kỹ năng đặc thù (skills) để giải quyết các tác vụ chuyên sâu. Tác nhân sẽ tự động khớp yêu cầu hoặc người dùng có thể chỉ định rõ ràng qua cú pháp gọi.
+
+### Cú pháp gọi skill
+- `@skill-name` — ví dụ: `@pdf chuyển file này sang text`
+- `@tên-skill mô tả yêu cầu` — ví dụ: `@frontend-design tạo landing page SaaS`
+- Hoặc mô tả tự nhiên → AI tự match skill phù hợp
+
+### Bảng tra cứu skill nhanh
+
+#### 🎨 Creative & Design
+| Skill | Từ khóa kích hoạt (Trigger keywords) |
+|---|---|
+| `@algorithmic-art` | generative art, p5.js, flow fields |
+| `@canvas-design` | poster, artwork, visual design, PNG/PDF |
+| `@frontend-design` | web UI, landing page, component, website |
+| `@ui-ux-pro-max` | design system, color palette, typography, UI/UX |
+| `@web-artifacts-builder` | React artifact, multi-component web app |
+| `@theme-factory` | theme, styling, color scheme |
+| `@brand-guidelines` | Anthropic brand, logo, brand colors |
+| `@slack-gif-creator` | GIF, Slack animation |
+| `@remotion` | video in React, Remotion |
+| `@web-design-guidelines` | UI review, accessibility audit, UX check |
+
+#### 📢 Content & Publishing
+| Skill | Từ khóa kích hoạt (Trigger keywords) |
+|---|---|
+| `@baoyu-infographic` | infographic, visual summary, 信息图 |
+| `@baoyu-diagram` | diagram, flowchart, architecture, SVG |
+| `@baoyu-imagine` | generate image, AI image, draw |
+| `@baoyu-image-cards` | social media cards, 小红书, image series |
+| `@baoyu-cover-image` | cover image, article cover |
+| `@baoyu-slide-deck` | slides, presentation, PPT, deck |
+| `@baoyu-comic` | comic, 漫画, educational comic |
+| `@baoyu-article-illustrator` | illustrate article, add images |
+| `@baoyu-post-to-x` | post to X, tweet, Twitter |
+| `@baoyu-post-to-wechat` | WeChat, 公众号 |
+| `@baoyu-post-to-weibo` | Weibo, 微博 |
+| `@baoyu-xhs-images` | Xiaohongshu, 小红书 |
+
+#### 🛠️ Development & Engineering
+| Skill | Từ khóa kích hoạt (Trigger keywords) |
+|---|---|
+| `@systematic-debugging` | debug, bug, lỗi, error, fix |
+| `@test-driven-development` | TDD, write tests, unit test |
+| `@webapp-testing` | Playwright, browser test, UI test |
+| `@composition-patterns` | React patterns, component refactor |
+| `@react-best-practices` | React/Next.js optimization |
+| `@react-native-skills` | React Native, Expo, mobile |
+| `@supabase-postgres-best-practices` | Postgres, SQL optimization |
+| `@receiving-code-review` | code review feedback |
+| `@requesting-code-review` | review my code, verify quality |
+| `@finishing-a-development-branch` | merge, PR, branch done |
+| `@subagent-driven-development` | parallel tasks, sub-agents |
+| `@claude-api` | Anthropic SDK, Claude API |
+| `@mcp-builder` | MCP server, Model Context Protocol |
+
+#### 📄 Document & Office
+| Skill | Từ khóa kích hoạt (Trigger keywords) |
+|---|---|
+| `@docx` | Word, .docx, tạo báo cáo |
+| `@xlsx` | Excel, spreadsheet, .xlsx, .csv |
+| `@pptx` | PowerPoint, .pptx, presentation |
+| `@pdf` | PDF, extract text, merge PDF |
+| `@doc-coauthoring` | co-write, draft spec, proposal |
+| `@obsidian-markdown` | Obsidian, wikilinks, callouts |
+| `@obsidian-bases` | Obsidian Bases, .base files |
+| `@obsidian-cli` | Obsidian vault, CLI |
+| `@json-canvas` | .canvas, mind map, Obsidian canvas |
+| `@internal-comms` | status report, weekly update, memo |
+| `@defuddle` | extract webpage content, URL to text |
+| `@baoyu-url-to-markdown` | save webpage as markdown |
+| `@baoyu-youtube-transcript` | YouTube transcript, subtitles |
+| `@baoyu-translate` | translate, dịch, 翻译 |
+| `@baoyu-format-markdown` | format markdown, beautify |
+| `@baoyu-markdown-to-html` | MD to HTML, 微信 |
+| `@baoyu-compress-image` | compress image, optimize, WebP |
+| `@notebooklm` | NotebookLM, document Q&A |
+
+#### 📅 Planning & Workflow
+| Skill | Từ khóa kích hoạt (Trigger keywords) |
+|---|---|
+| `@brainstorming` | brainstorm, khám phá ý tưởng |
+| `@writing-plans` | lập kế hoạch, spec, requirements |
+| `@planning-with-files` | complex task, multi-step, file-based plan |
+| `@executing-plans` | execute plan, thực thi kế hoạch |
+| `@using-git-worktrees` | git worktree, isolation |
+| `@verification-before-completion` | verify, kiểm tra trước khi xong |
+| `@dispatching-parallel-agents` | parallel tasks, multi-agent dispatch |
+| `@using-superpowers` | discover skills, capabilities |
+
+#### 🧠 AI & Architecture
+| Skill | Từ khóa kích hoạt (Trigger keywords) |
+|---|---|
+| `@context-fundamentals` | context window, attention |
+| `@context-optimization` | reduce tokens, KV-cache |
+| `@context-compression` | compress context, summarize |
+| `@context-degradation` | lost-in-middle, context issues |
+| `@filesystem-context` | file-based memory, offload context |
+| `@bdi-mental-states` | BDI, agent beliefs, cognitive |
+| `@memory-systems` | knowledge graph, long-term memory |
+| `@project-development` | LLM project design, pipeline |
+| `@tool-design` | design agent tools, MCP tools |
+| `@evaluation` | evaluate agent, test framework |
+| `@advanced-evaluation` | LLM-as-judge, pairwise comparison |
+| `@multi-agent-patterns` | multi-agent, swarm, supervisor |
+| `@hosted-agents` | background agent, sandboxed |
+| `@skill-creator` | create new skill, edit skill |
+| `@writing-skills` | write skill files, verify skill |
+
+---
+
+## 3. Nguyên tắc vận hành dành cho tác nhân
+
 
 Để tối ưu hóa hiệu năng và tránh lặp lại công việc, tác nhân cần tuân thủ các nguyên tắc sau:
 
@@ -56,7 +170,7 @@ Khi giải quyết một vấn đề, tác nhân cần ưu tiên mở rộng tí
 
 ---
 
-## 3. Quy trình xử lý theo loại tác vụ
+## 4. Quy trình xử lý theo loại tác vụ
 
 ### Lập trình và sửa lỗi (Coding & debugging)
 *   **Quy trình:** Luôn sử dụng quy trình lập trình có kiểm thử (TDD). Viết các ca kiểm thử trước khi sửa đổi hoặc thêm tính năng.
@@ -76,7 +190,7 @@ Khi giải quyết một vấn đề, tác nhân cần ưu tiên mở rộng tí
 
 ---
 
-## 4. Báo cáo dọn dẹp và loại bỏ trùng lặp (Deduplication)
+## 5. Báo cáo dọn dẹp và loại bỏ trùng lặp (Deduplication)
 
 Trong quá trình thiết lập thư mục `d:\AI`, các vấn đề trùng lặp đã được phát hiện và xử lý như sau:
 
