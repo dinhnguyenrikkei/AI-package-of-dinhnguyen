@@ -149,6 +149,11 @@ Hệ thống sử dụng các kỹ năng đặc thù (skills) để giải quy�
 
 Để tối ưu hóa hiệu năng và tránh lặp lại công việc, tác nhân cần tuân thủ các nguyên tắc sau:
 
+### Quy trình khởi đầu bắt buộc (Thao tác mặc định)
+*   **Đọc hướng dẫn toàn cục đầu tiên**: Trước khi bắt đầu bất kỳ nhiệm vụ nào ở bất kỳ vị trí nào trong dự án, việc đầu tiên tác nhân **bắt buộc phải làm** là đọc tệp [README.md](file:///d:/AI/README.md) để đồng bộ ngữ cảnh, sơ đồ tài nguyên và các quy tắc vận hành chung.
+*   **Định tuyến tài nguyên cục bộ**: Tác nhân phải kiểm tra các tài nguyên trong thư mục `d:\AI` (ví dụ như các tác nhân cục bộ tại thư mục `Agent` hoặc các công cụ có sẵn) để tìm ra hoặc thiết lập một tác nhân/công cụ cục bộ tối ưu nhất xử lý trực tiếp yêu cầu của người dùng trước khi tiến hành các bước tiếp theo.
+
+
 ### Tự chủ ra quyết định
 *   Tác nhân có toàn quyền tự chủ thực thi các bước giải quyết công việc dựa trên các công cụ sẵn có.
 *   Chỉ hỏi ý kiến người dùng khi:
