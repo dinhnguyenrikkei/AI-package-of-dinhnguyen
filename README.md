@@ -16,17 +16,17 @@ Dưới đây là bảng tổng hợp tất cả tài nguyên hiện có trong w
 | [`Agent/Hermes agent`](file:///d:/AI/Agent/Hermes%20agent) | Agent framework | Hệ tác nhân Hermes (NousResearch), hỗ trợ lập lịch, cổng kết nối, bộ kỹ năng nâng cao và quản lý công việc qua bảng kanban. |
 | [`Agent/hermes-webui`](file:///d:/AI/Agent/hermes-webui) | Giao diện | Giao diện web chạy trực tiếp bằng Python + JS thuần dành cho tác nhân Hermes, không cần các bước build phức tạp. |
 | [`Skills/antigravity-skills`](file:///d:/AI/Skills/antigravity-skills) | Kỹ năng hệ thống | Hơn 80 kỹ năng cốt lõi cho Antigravity IDE (được cài đặt toàn cục tại `~/.gemini/antigravity/skills/`). |
-| [`Skills/headroom`](file:///d:/AI/Skills/headroom) | Kỹ năng mở rộng | Khung kỹ năng hỗ trợ tác nhân Claude (headroom), phục vụ cho lập trình tự động. |
 | [`Skills/markitdown`](file:///d:/AI/Skills/markitdown) | Kỹ năng mở rộng | Bộ công cụ chuyển đổi tài liệu đa dạng (PDF, Word, hình ảnh...) sang định dạng Markdown từ Microsoft. |
 | [`Skills/taste-skill`](file:///d:/AI/Skills/taste-skill) | Kỹ năng mở rộng | Kỹ năng bổ sung giúp tác nhân thử nghiệm mã nguồn và đánh giá thẩm mỹ. |
 | [`knowledge-work-plugins`](file:///d:/AI/knowledge-work-plugins) | Tiện ích | 11 tiện ích công việc từ Anthropic phục vụ bán hàng, hỗ trợ khách hàng, pháp lý, tài chính, phân tích dữ liệu... |
-| [`OCR`](file:///d:/AI/OCR) | Nhận diện ký tự | PaddleOCR (PP-OCRv5, PP-StructureV3) phục vụ quét tài liệu, trích xuất văn bản từ hình ảnh và phân tích tài liệu thông minh. |
 | [`Make-AI-video/MoneyPrinterTurbo`](file:///d:/AI/Make-AI-video/MoneyPrinterTurbo) | Sản xuất video | Tự động tạo video từ văn bản/chủ đề sử dụng AI (MoneyPrinterTurbo). |
+| [`Repos/html-video`](file:///d:/AI/Repos/html-video) | Sản xuất video | Bản fork riêng: HTML → MP4, TTS tiếng Việt (VieNeu/Gemini/edge-tts). Đọc `BRAIN.md` trước khi render. |
+| [`Repos/hyperframes`](file:///d:/AI/Repos/hyperframes) | Sản xuất video | Framework HTML/CSS → video MP4 kèm bộ skill cho agent. |
+| [`ppt-master`](file:///d:/AI/ppt-master) | Trình chiếu | Quy trình AI tạo file PPTX chỉnh sửa được, theo template và brand. |
 | [`Repos/supermemory`](file:///d:/AI/Repos/supermemory) | Bộ nhớ ngoài | Cơ chế quản lý bộ nhớ và ngữ cảnh nâng cao cho các tác nhân AI. |
 | [`Repos/open-notebook`](file:///d:/AI/Repos/open-notebook) | Phân tích tài liệu | Giải pháp nguồn mở thay thế cho NotebookLM để hỏi đáp và tóm tắt dựa trên tài liệu tải lên. |
 | [`Repos/impeccable`](file:///d:/AI/Repos/impeccable) | Đánh giá thiết kế | Các nguyên tắc và luật kiểm tra giao diện tự động cho các tác nhân lập trình. |
 | [`Repos/ecc`](file:///d:/AI/Repos/ecc) | Quy trình nâng cao | Khung phát triển tác nhân đa ngôn ngữ hỗ trợ quy trình công việc phức tạp của Claude. |
-| [`Courses`](file:///d:/AI/Courses) | Học liệu | Các khóa học AI từ cơ bản đến nâng cao của Microsoft (ai-agents, ai-for-beginners, generative-ai). |
 | [`API/free-claude-code`](file:///d:/AI/API/free-claude-code) | Kết nối | Giao diện API miễn phí phục vụ kết nối với Claude. |
 
 ---
@@ -184,7 +184,7 @@ Khi giải quyết một vấn đề, tác nhân cần ưu tiên mở rộng tí
 
 ### Phân tích tài liệu và nhận dạng chữ viết (Document processing & OCR)
 *   **Quy trình:** Khi nhận được yêu cầu xử lý tài liệu định dạng phức tạp (PDF, Word, hình ảnh), sử dụng `Skills/markitdown` để chuyển đổi sang Markdown trước khi phân tích.
-*   **Nhận diện hình ảnh:** Sử dụng `OCR` (PaddleOCR) để trích xuất văn bản từ hình ảnh hoặc tài liệu dạng quét. Đọc kỹ hướng dẫn sử dụng trong [`OCR/instructions.md`](file:///d:/AI/OCR/instructions.md).
+*   **Nhận diện hình ảnh:** Thư mục `OCR` (PaddleOCR) hiện chưa có trên máy; khi cần trích xuất chữ từ ảnh hoặc bản quét, dùng `markitdown` hoặc cài lại PaddleOCR.
 
 ### Sản xuất nội dung và video (Content & video creation)
 *   **Quy trình:** Khi được yêu cầu tạo các tài liệu học tập hoặc video ngắn, kết hợp `Make-AI-video/MoneyPrinterTurbo` với các công cụ tạo kịch bản từ các mô hình ngôn ngữ lớn để tự động hóa quy trình sản xuất video.
