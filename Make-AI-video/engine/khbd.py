@@ -18,14 +18,16 @@ def nfc(s):
 
 
 def find(grade: int, lesson: int):
-    pat = re.compile(rf"BÀI_{lesson}(?![0-9])")
+    pat = re.compile(rf"B(?:À|A)I_{lesson}(?![0-9])", re.IGNORECASE)
     for root in ROOTS:
+        if not root.exists():
+            continue
         d = root / nfc(f"Lớp_{grade}")
         if not d.exists():
             d = next((p for p in root.iterdir() if nfc(p.name) == nfc(f"Lớp_{grade}")), None)
         if not d:
             continue
-        files = sorted(p for p in d.glob("*.docx") if pat.search(nfc(p.name)))
+        files = sorted(p for p in d.rglob("*.docx") if pat.search(nfc(p.name)))  # KHBD mới chia theo Tuần_XX
         if files:
             return files
     return []
