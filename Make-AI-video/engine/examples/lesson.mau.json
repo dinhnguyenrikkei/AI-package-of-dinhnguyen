@@ -1,0 +1,72 @@
+{
+  "grade": 7, "lesson": 14, "title": "Thuật toán tìm kiếm tuần tự",
+  "objectives": [
+    "Hiểu ý tưởng thuật toán tìm kiếm tuần tự",
+    "Mô phỏng từng bước tìm một phần tử trong danh sách",
+    "Biểu diễn thuật toán bằng các bước hoặc sơ đồ khối"
+  ],
+  "scenes": [
+    {
+      "id": "hook", "kind": "hook",
+      "title": "Tìm *thẻ số 7* trong chồng thẻ úp",
+      "items": [
+        {"icon": "table", "label": "Danh sách", "at": "chồng"},
+        {"icon": "search", "label": "Tìm số 7", "at": "bảy"},
+        {"icon": "eye", "label": "Lật từng thẻ", "at": "lật"}
+      ],
+      "q_at": "cách",
+      "text": "Một chồng thẻ úp, cần tìm thẻ số bảy. Cách đơn giản nhất: lật từng thẻ một. Đó là tìm kiếm tuần tự!"
+    },
+    {
+      "id": "idea", "kind": "term",
+      "kicker": "Ý tưởng",
+      "icon": "search",
+      "term": "Tìm kiếm tuần tự",
+      "def": "Xét *lần lượt từng phần tử* từ đầu danh sách, đến khi *tìm thấy* hoặc *hết danh sách*",
+      "def_at": "xét",
+      "text": "Tìm kiếm tuần tự là xét lần lượt từng phần tử từ đầu danh sách, đến khi tìm thấy, hoặc đã hết danh sách."
+    },
+    {
+      "id": "steps", "kind": "flow",
+      "kicker": "Thuật toán",
+      "title": "Các bước",
+      "items": [
+        {"label": "Bắt đầu từ phần tử đầu tiên", "at": "đầu tiên"},
+        {"label": "Bằng giá trị cần tìm? → Thông báo tìm thấy", "at": "bằng"},
+        {"label": "Chưa bằng → xét phần tử tiếp theo", "at": "tiếp theo"},
+        {"label": "Hết danh sách → Thông báo không tìm thấy", "at": "hết"}
+      ],
+      "text": "Bắt đầu từ phần tử đầu tiên. Nếu bằng giá trị cần tìm, thông báo tìm thấy. Nếu chưa, xét phần tử tiếp theo. Nếu đã hết danh sách, thông báo không tìm thấy."
+    },
+    {
+      "id": "sim", "kind": "timeline",
+      "kicker": "Mô phỏng",
+      "title": "Tìm 7 trong [3, 9, 7, 5]",
+      "items": [
+        {"year": "Lần 1", "icon": "cross", "label": "3 ≠ 7, xét tiếp", "at": "ba"},
+        {"year": "Lần 2", "icon": "cross", "label": "9 ≠ 7, xét tiếp", "at": "chín"},
+        {"year": "Lần 3", "icon": "check", "label": "7 = 7, tìm thấy!", "at": "tìm thấy"}
+      ],
+      "text": "Mô phỏng tìm bảy trong danh sách ba, chín, bảy, năm. Lần một: ba khác bảy, xét tiếp. Lần hai: chín khác bảy, xét tiếp. Lần ba: bảy bằng bảy, tìm thấy!"
+    },
+    {
+      "id": "quiz", "kind": "quiz",
+      "kicker": "Thử tài",
+      "question": "Tìm 5 trong [3, 9, 7, 5] cần so sánh mấy lần?",
+      "options": ["2 lần", "3 lần", "4 lần"],
+      "answer": 2,
+      "answer_at": "đáp",
+      "text": "Thử nhé! Tìm năm trong danh sách ba, chín, bảy, năm cần so sánh mấy lần? Đáp án: bốn lần!"
+    },
+    {
+      "id": "recap", "kind": "recap",
+      "kicker": "Ghi nhớ", "title": "Em đã biết",
+      "items": [
+        {"label": "Xét *lần lượt từ đầu* danh sách", "at": "lần lượt"},
+        {"label": "Dừng khi *tìm thấy* hoặc *hết danh sách*", "at": "dừng"},
+        {"label": "Đơn giản, *dùng được cho mọi danh sách*", "at": "đơn giản"}
+      ],
+      "text": "Ghi nhớ nhé: tìm kiếm tuần tự xét lần lượt từ đầu danh sách. Dừng khi tìm thấy hoặc hết danh sách. Thuật toán đơn giản, dùng được cho mọi danh sách. Theo dõi kênh để học bài tiếp theo nhé!"
+    }
+  ]
+}

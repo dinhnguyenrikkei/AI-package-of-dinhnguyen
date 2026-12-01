@@ -43,3 +43,10 @@ logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Make-AI-video: chỉ đưa công cụ (engine/) và hướng dẫn giọng lên GitHub.
+# Sản phẩm (bài học, video) và mẫu giọng cá nhân chỉ lưu trên máy.
+Make-AI-video/Tin_hoc/
+Make-AI-video/videos/
+Make-AI-video/voices/**/*.wav
+Make-AI-video/voices/**/*.mp3
