@@ -49,4 +49,5 @@ yarn-error.log*
 Make-AI-video/Tin_hoc/
 Make-AI-video/videos/
 Make-AI-video/voices/**/*.wav
+!Make-AI-video/voices/**/ref_*.wav
 Make-AI-video/voices/**/*.mp3
