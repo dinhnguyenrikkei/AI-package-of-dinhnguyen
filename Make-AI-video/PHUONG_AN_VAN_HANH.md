@@ -15,10 +15,10 @@
 
 ## Quy trình đề xuất cho một bài mới
 1. `python engine\khbd.py <lớp> <bài>` → viết `Tin_hoc\Lop_X\Bai_NN_...\lesson.json` (skill `video-bai-hoc-tin-hoc`).
-2. Kiểm tra icon: mọi `icon` phải có trong `cartoon_props.js` (thiếu thì vẽ thêm; `warning` = nguy hiểm, `traffic` = đèn giao thông, `eye` = mắt).
-3. `cd Tin_hoc; python run_cartoon_batch.py voice --lesson Lop_X/Bai_NN_...` → `scaffold` → xem ảnh tĩnh → `render`.
+2. `cd Tin_hoc; python check_lesson.py Lop_X/Bai_NN_...` — kiểm tra mốc `at`, icon, cảnh tên bài, quiz đếm ngược, lời kêu gọi đăng ký.
+3. `python run_cartoon_batch.py build --lesson Lop_X/Bai_NN_...` (giọng → dựng → render, ghi đè phim cũ). Nhiều bài: ghi vào `_queue.txt` rồi `bash queue_worker.sh` (2 luồng song song được).
 4. Xem lại `film_9x16.mp4` (bản chính để đăng Shorts/TikTok), `film_16x9.mp4` để chiếu trên lớp.
 5. `python engine\index.py` cập nhật mục lục `Tin_hoc\README.md`.
 
 ## Khi sửa bộ dựng chung
-Sửa trong `D:\AI\Skills\antigravity-skills\skills\tin-hoc-cartoon\scripts\` (liên kết với bản Gemini), chép sang `~\.claude\skills\tin-hoc-cartoon\`, rồi `scaffold` + đặt `verified: pending` cho các bài cần render lại. Toàn bộ 87 bài ≈ 1,5 giờ.
+Sửa trong `D:\AI\Skills\antigravity-skills\skills\tin-hoc-cartoon\scripts\` (liên kết với bản Gemini), chép sang `~\.claude\skills\tin-hoc-cartoon\`, rồi `build` lại các bài cần thiết. Toàn bộ 89 bài ≈ 3 giờ với 2 luồng.
