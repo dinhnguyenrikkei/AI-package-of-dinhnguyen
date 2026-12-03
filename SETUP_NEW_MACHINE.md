@@ -1,0 +1,67 @@
+# Hướng dẫn cài đặt Workspace `AI` trên máy mới
+
+## 1. Clone toàn bộ mã nguồn & 32 repo con
+```powershell
+git clone --recursive https://github.com/dinhnguyenrikkei/AI-package-of-dinhnguyen.git D:\AI
+```
+*(Nếu lỡ clone không kèm `--recursive`, chạy thêm: `git submodule update --init --recursive`)*
+
+---
+
+## 2. Yêu cầu phần mềm nền
+- **Node.js 20–24** (`node -v`, npm >= 10)
+- **Python 3.11+** + **FFmpeg 7+** (`ffmpeg -version` trên `PATH`)
+- **Git for Windows** (kèm Git Bash cho `lemo-opuscar`)
+
+---
+
+## 3. Khôi phục 2 custom skills
+Copy từ repo về thư mục cấu hình Gemini của user:
+```powershell
+Copy-Item "D:\AI\Skills\tin-hoc-cartoon" "$env:USERPROFILE\.gemini\config\skills\tin-hoc-cartoon" -Recurse -Force
+Copy-Item "D:\AI\Skills\lemo-opuscar" "$env:USERPROFILE\.gemini\config\skills\lemo-opuscar" -Recurse -Force
+```
+
+---
+
+## 4. Cài môi trường cho từng engine
+
+### A. Giọng đọc clone VieNeu-TTS v3 + Whisper (`Make-AI-video`)
+Giọng mẫu (`ref_tu-nhien.wav`, `ref_tvc.wav`, `ref_soi-noi.wav`, `ref_ke-chuyen.wav`) đã có sẵn tại `D:\AI\Make-AI-video\voices\giong-trung-am-ap\`.
+```powershell
+python -m venv D:\AI\Repos\html-video\vieneu\.venv
+D:\AI\Repos\html-video\vieneu\.venv\Scripts\pip install vieneu
+pip install faster-whisper
+```
+*(Lưu ý: dùng `pip install vieneu`, không dùng `uv sync`.)*
+
+### B. Engine hoạt hình Lemo-Opuscar
+Chạy bằng Git Bash:
+```bash
+cd /d/AI/Repos/lemo-opuscar
+sh setup.sh deps
+```
+
+### C. Chạy pipeline video Tin học (`run_cartoon_batch.py`)
+```powershell
+python D:\AI\Make-AI-video\engine\run_cartoon_batch.py status
+python D:\AI\Make-AI-video\engine\run_cartoon_batch.py build --lesson Lop_4/Bai_14_Kham_pha_moi_truong_lap_trinh_truc_quan
+```
+*(Xem thêm quy trình đầy đủ tại `Make-AI-video/PHUONG_AN_VAN_HANH.md` và `Make-AI-video/voices/README.md`.)*
+
+### D. FreeLLMAPI (`Repos/freellmapi`)
+```powershell
+cd D:\AI\Repos\freellmapi
+npm install
+npm run build
+$key = node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+"ENCRYPTION_KEY=$key`nPORT=3001`n" | Set-Content -Encoding Ascii .env
+node server/dist/index.js
+```
+
+---
+
+## 5. Dữ liệu ngoài GitHub (cần copy thủ công qua Drive/USB nếu muốn giữ)
+- `D:\AI\Make-AI-video\Tin_hoc\` *(kho 89 bài học, `lesson.json`, 178 video đã render — đang bị `.gitignore` loại trừ).*
+- `D:\AI\Repos\freellmapi\.env` và `D:\AI\Repos\freellmapi\server\data\freeapi.db` *(nếu muốn mang nguyên bộ API key đã lưu sang máy mới).*
+- 4 thư mục tải rời trong `Repos/`: `ecc`, `impeccable`, `open-notebook`, `supermemory`.
