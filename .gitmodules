@@ -10,6 +10,72 @@
 [submodule "Courses/generative-ai-for-beginners"]
 	path = Courses/generative-ai-for-beginners
 	url = https://github.com/microsoft/generative-ai-for-beginners
+[submodule "Repos/PixelRAG"]
+	path = Repos/PixelRAG
+	url = https://github.com/StarTrail-org/PixelRAG
+[submodule "Repos/SkillSpector"]
+	path = Repos/SkillSpector
+	url = https://github.com/NVIDIA/SkillSpector.git
+[submodule "Repos/agent-reach"]
+	path = Repos/agent-reach
+	url = https://github.com/Panniantong/agent-reach.git
+[submodule "Repos/agent-skills"]
+	path = Repos/agent-skills
+	url = https://github.com/vercel-labs/agent-skills.git
+[submodule "Repos/awesome-design-md"]
+	path = Repos/awesome-design-md
+	url = https://github.com/VoltAgent/awesome-design-md.git
+[submodule "Repos/awesome-design-skills"]
+	path = Repos/awesome-design-skills
+	url = https://github.com/bergside/awesome-design-skills.git
+[submodule "Repos/awesome-free-llm-apis"]
+	path = Repos/awesome-free-llm-apis
+	url = https://github.com/mnfst/awesome-free-llm-apis.git
+[submodule "Repos/claude-code-playground"]
+	path = Repos/claude-code-playground
+	url = https://github.com/anthropics/claude-code-playground.git
+[submodule "Repos/claude-plugins-official"]
+	path = Repos/claude-plugins-official
+	url = https://github.com/anthropics/claude-plugins-official.git
+[submodule "Repos/claude-quickstarts"]
+	path = Repos/claude-quickstarts
+	url = https://github.com/anthropics/claude-quickstarts.git
+[submodule "Repos/codegraph"]
+	path = Repos/codegraph
+	url = https://github.com/colbymchenry/codegraph.git
+[submodule "Repos/evondevKit"]
+	path = Repos/evondevKit
+	url = https://github.com/evondev/evondevKit.git
+[submodule "Repos/freellmapi"]
+	path = Repos/freellmapi
+	url = https://github.com/tashfeenahmed/freellmapi
+[submodule "Repos/html-video"]
+	path = Repos/html-video
+	url = https://github.com/dinhnguyenrikkei/html-video.git
+[submodule "Repos/hyperframes"]
+	path = Repos/hyperframes
+	url = https://github.com/heygen-com/hyperframes
+[submodule "Repos/launch-your-agent"]
+	path = Repos/launch-your-agent
+	url = https://github.com/anthropics/launch-your-agent.git
+[submodule "Repos/lemo-opuscar"]
+	path = Repos/lemo-opuscar
+	url = https://github.com/lemomo-ai/lemo-opuscar.git
+[submodule "Repos/magic-mcp"]
+	path = Repos/magic-mcp
+	url = https://github.com/21st-dev/magic-mcp.git
+[submodule "Repos/modern-web-guidance"]
+	path = Repos/modern-web-guidance
+	url = https://github.com/googlechrome/modern-web-guidance
+[submodule "Repos/playwright-cli"]
+	path = Repos/playwright-cli
+	url = https://github.com/microsoft/playwright-cli.git
+[submodule "Repos/ponytail"]
+	path = Repos/ponytail
+	url = https://github.com/dietrichgebert/ponytail.git
+[submodule "Repos/prompt-eng-interactive-tutorial"]
+	path = Repos/prompt-eng-interactive-tutorial
+	url = https://github.com/anthropics/prompt-eng-interactive-tutorial.git
 [submodule "Skills/anthropics-skills"]
 	path = Skills/anthropics-skills
 	url = https://github.com/anthropics/skills
@@ -25,3 +91,6 @@
 [submodule "Skills/ui-ux-pro-max-skill"]
 	path = Skills/ui-ux-pro-max-skill
 	url = https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+[submodule "ppt-master"]
+	path = ppt-master
+	url = https://github.com/hugohe3/ppt-master

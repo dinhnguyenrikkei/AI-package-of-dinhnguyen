@@ -10,25 +10,16 @@ from pathlib import Path
 VOICES = Path(r"D:\AI\Make-AI-video\voices")
 VIENEU_PY = Path(r"D:\AI\Repos\html-video\vieneu\.venv\Scripts\python.exe")
 DEFAULT_REF = VOICES / "giong-trung-am-ap" / "ref_tu-nhien.wav"
-DEFAULT_TEMPO = 0.9  # người dùng chốt 0.9: chậm hơn nữa thì giọng bị "bể"
+DEFAULT_TEMPO = 1.0  # giữ tốc độ tự nhiên 1.0 của giọng clone (tránh WSOLA atempo làm méo/bể tiếng)
 GAP = 0.35
 
-# Phiên âm cho TTS (VieNeu đọc chữ HOA thành từng chữ cái). Bổ sung dần khi gặp từ mới.
+# Phiên âm cho ký hiệu/viết tắt (VieNeu v3 Turbo đã đọc tốt từ tiếng Anh chuẩn như Scratch, Word, Excel...)
 PRONOUNCE = {
-    "AI": "ây ai", "TVC": "ti vi xi", "km/h": "ki lô mét một giờ", "%": " phần trăm",
-    "Boeing": "bô ing", "Newton": "niu tơn", "byte": "bai", "bit": "bít",
-    "USB": "u ét bê", "CPU": "xê pê u", "RAM": "ram", "Internet": "in tơ nét", "internet": "in tơ nét",
-    "email": "i meo", "Email": "i meo", "web": "oép", "website": "oép sai", "Pascal": "pát xcan",
-    "Pascaline": "pát xca lin", "Babbage": "ba bết", "ENIAC": "ê ni ắc", "Wi-Fi": "oai phai", "Wifi": "oai phai",
-    "Scratch": "xờ crát", "PowerPoint": "pao ơ poi", "Word": "uốt", "Excel": "ích xeo", "Google": "gu gồ",
-    "Start": "xờ tát", "Shut down": "sắt đao", "File Explorer": "phai ích xờ plo rơ", "Search": "xơ chờ",
-    "Ctrl": "con trôn", "F5": "ép năm", "Tab": "táp", "Esc": "ét", "Scratch": "xờ crát", "Insert": "in xớt",
-    "Pictures": "pích chơ", "Slide": "xlai", "New Slide": "niu xlai", "Save": "xếp", "Save As": "xếp ét",
-    "Enter": "en tơ", "Data": "đê ta", "Sort": "xo", "Add Level": "át le vồ", "Filter": "phin tơ",
-    "Home": "hôm", "Chrome": "crôm", "Edge": "ét", "Copy": "cóp pi", "Paste": "pết", "Cut": "cắt",
-    "Delete": "đi lít", "Rename": "ri nêm", "New": "niu", "Folder": "phôn đơ",
-    "Properties": "prô pơ tì", "zip": "dip", "Windows": "uyn đâu", "Android": "an đroi", "iOS": "ai ô ét",
-    "0": "không", "1": "một", "2": "hai", "3": "ba", "4": "bốn", "5": "năm", "8": "tám", "10": "mười",
+    "%": " phần trăm",
+    "km/h": "ki lô mét một giờ",
+    "SGK": "sách giáo khoa",
+    "THCS": "trung học cơ sở",
+    "THPT": "trung học phổ thông",
 }
 
 
@@ -44,7 +35,7 @@ def normalize_for_tts(text: str, extra: dict = None) -> str:
     for k in sorted(table, key=len, reverse=True):  # cụm dài thay trước (A1:C4 trước A1, A)
         v = table[k]
         text = re.sub(rf"(?<![\w-]){re.escape(k)}(?![\w-])", v, text)
-    return re.sub(r"\s+", " ", text.lower()).strip()
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def tok(w: str) -> str:
