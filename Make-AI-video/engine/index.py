@@ -8,7 +8,7 @@ lines = ["# Video bài giảng Tin học (lớp 3–8, SGK Kết nối tri thứ
          "Render lại (bài đã xác minh sẽ bỏ qua; quy trình ở skill `tin-hoc-cartoon`):", "",
          "```powershell", "cd D:\\AI\\Make-AI-video\\Tin_hoc; python run_cartoon_batch.py scaffold; python run_cartoon_batch.py render", "```", ""]
 done = total = 0
-for g in range(3, 10):
+for g in range(3, 13):
     d = ROOT / f"Lop_{g}"
     if not d.exists():
         continue

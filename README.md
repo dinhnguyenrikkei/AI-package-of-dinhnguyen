@@ -47,6 +47,7 @@ Hệ thống sử dụng các kỹ năng đặc thù (skills) để giải quy�
 |---|---|
 | `@algorithmic-art` | generative art, p5.js, flow fields |
 | `@canvas-design` | poster, artwork, visual design, PNG/PDF |
+| `@motionsites-web-builder` | **ƯU TIÊN CAO NHẤT** — website, landing page, hero, portfolio, redesign, prompt Lovable/Bolt/v0 |
 | `@frontend-design` | web UI, landing page, component, website |
 | `@ui-ux-pro-max` | design system, color palette, typography, UI/UX |
 | `@web-artifacts-builder` | React artifact, multi-component web app |

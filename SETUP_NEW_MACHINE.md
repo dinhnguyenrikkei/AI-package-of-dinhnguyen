@@ -1,6 +1,6 @@
 # Hướng dẫn cài đặt Workspace `AI` trên máy mới
 
-## 1. Clone toàn bộ mã nguồn & 32 repo con
+## 1. Clone toàn bộ mã nguồn & 33 repo con
 ```powershell
 git clone --recursive https://github.com/dinhnguyenrikkei/AI-package-of-dinhnguyen.git D:\AI
 ```
@@ -15,11 +15,12 @@ git clone --recursive https://github.com/dinhnguyenrikkei/AI-package-of-dinhnguy
 
 ---
 
-## 3. Khôi phục 2 custom skills
-Copy từ repo về thư mục cấu hình Gemini của user:
+## 3. Khôi phục các custom skills
+Copy / giải nén từ repo về thư mục cấu hình Gemini của user:
 ```powershell
 Copy-Item "D:\AI\Skills\tin-hoc-cartoon" "$env:USERPROFILE\.gemini\config\skills\tin-hoc-cartoon" -Recurse -Force
 Copy-Item "D:\AI\Skills\lemo-opuscar" "$env:USERPROFILE\.gemini\config\skills\lemo-opuscar" -Recurse -Force
+Expand-Archive "D:\AI\Skills\motionsites-web-builder.zip" "$env:USERPROFILE\.gemini\config\skills" -Force
 ```
 
 ---

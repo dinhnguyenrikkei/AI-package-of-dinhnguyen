@@ -17,10 +17,13 @@ Người dùng có thể gọi skill bằng cách:
 ## Bảng tra skill (compact)
 
 ### 🎨 Creative & Design
+> **Thiết kế web (ưu tiên cao nhất):** mọi yêu cầu website, landing page, hero, portfolio, redesign hoặc viết prompt cho Lovable/Bolt/v0 → dùng skill `motionsites-web-builder` TRƯỚC (chọn 1 thiết kế mẫu MotionSites, làm thành của người dùng, chụp màn hình và sửa). Các skill `impeccable`, `taste-skill`, `ui-ux-pro-max`, `frontend-design` chỉ bổ trợ sau đó.
+
 | Skill | Trigger keywords |
 |---|---|
 | `@algorithmic-art` | generative art, p5.js, flow fields |
 | `@canvas-design` | poster, artwork, visual design, PNG/PDF |
+| `@motionsites-web-builder` | **ƯU TIÊN CAO NHẤT** — website, landing page, hero, portfolio, redesign, prompt Lovable/Bolt/v0 |
 | `@frontend-design` | web UI, landing page, component, website |
 | `@ui-ux-pro-max` | design system, color palette, typography, UI/UX |
 | `@web-artifacts-builder` | React artifact, multi-component web app |

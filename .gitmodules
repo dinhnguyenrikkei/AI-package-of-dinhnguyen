@@ -67,6 +67,9 @@
 [submodule "Repos/modern-web-guidance"]
 	path = Repos/modern-web-guidance
 	url = https://github.com/googlechrome/modern-web-guidance
+[submodule "Repos/motionsites-claude-skill"]
+	path = Repos/motionsites-claude-skill
+	url = https://github.com/Motionsites-AI/claude-skill
 [submodule "Repos/playwright-cli"]
 	path = Repos/playwright-cli
 	url = https://github.com/microsoft/playwright-cli.git

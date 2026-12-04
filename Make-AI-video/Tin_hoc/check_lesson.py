@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 PROPS = Path(r"D:\AI\Skills\antigravity-skills\skills\tin-hoc-cartoon\scripts\cartoon_props.js")
 ICONS = set(re.findall(r"case '([a-z_]+)'", PROPS.read_text(encoding="utf-8")))
-KINDS = {"title", "blocks", "hook", "cards", "flow", "compare", "term", "timeline", "quiz", "recap", "sheet"}
+KINDS = {"title", "blocks", "hook", "cards", "flow", "compare", "term", "timeline", "quiz", "recap", "sheet", "code"}
 WPS = 3.8  # từ/giây của giọng clone (đo trên bài thử Lớp 7 Bài 7: 119 s)
 
 
@@ -33,6 +33,8 @@ def check(d: Path):
     if sc0[0]["kind"] != "title":
         errs.append("cảnh đầu phải là kind 'title'")
     nwords = 0
+    ids = [s.get("id") for s in sc0]
+    errs += [f"id cảnh bị trùng: {i}" for i in sorted({i for i in ids if ids.count(i) > 1})]
     for sc in sc0:
         sid, kind = sc.get("id"), sc.get("kind")
         if kind not in KINDS:
@@ -40,7 +42,7 @@ def check(d: Path):
         words = [norm(w) for w in (sc.get("text", "") + " " + sc.get("answer_text", "")).split()]
         nwords += len(words)
         ats = [(k, sc[k]) for k in ("q_at", "def_at", "note_at", "answer_at", "cta_at", "term_at") if k in sc]
-        for coll in ("items", "steps"):
+        for coll in ("items", "steps", "output"):
             for i, it in enumerate(sc.get(coll, [])):
                 ats += [(f"{coll}[{i}].{k}", it[k]) for k in ("at", "paste_at") if k in it]
         if "chart" in sc and "at" in sc["chart"]:
@@ -56,6 +58,9 @@ def check(d: Path):
         for ic in filter(None, icons):
             if not ic.startswith("op:") and ic not in ICONS:
                 errs.append(f"{sid}: icon lạ {ic}")
+        for st in sc.get("steps", []):
+            if st.get("do") == "copy" and not isinstance(st.get("to"), list):
+                errs.append(f"{sid}: copy 'to' phải là danh sách ô, vd [\"E5\", \"E6\"]")
         if kind == "quiz":
             if not sc.get("answer_text", "").lower().startswith("đáp án"):
                 errs.append(f"{sid}: quiz cần answer_text bắt đầu bằng 'Đáp án'")
