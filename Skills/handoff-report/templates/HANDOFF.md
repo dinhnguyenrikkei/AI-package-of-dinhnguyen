@@ -35,5 +35,5 @@ EXTRACTED: <n> · INFERRED: <n> · AMBIGUOUS: <n>
 
 ## 7. Kiểm tra độ tươi
 ```powershell
-powershell -File D:\AI\Skills\handoff-report\scripts\freshness.ps1 -BaseCommit <Base commit>
+powershell -NoProfile -File D:\AI\Skills\handoff-report\scripts\freshness.ps1 -BaseCommit <Base commit>
 ```

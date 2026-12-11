@@ -97,3 +97,6 @@
 [submodule "ppt-master"]
 	path = ppt-master
 	url = https://github.com/hugohe3/ppt-master
+[submodule "Repos/graphify"]
+	path = Repos/graphify
+	url = https://github.com/Graphify-Labs/graphify.git

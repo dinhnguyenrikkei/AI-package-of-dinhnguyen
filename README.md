@@ -243,12 +243,11 @@ Trong quá trình thiết lập thư mục `d:\AI`, các vấn đề trùng lặ
 4. **Bàn giao cuối phiên:** dùng skill `@handoff-report` (mẫu: `Skills/handoff-report/templates/HANDOFF.md`) và ghi `Base commit` để phiên sau kiểm tra độ tươi.
 5. **Cache theo nội dung:** các pipeline tốn token (video, RAG, tóm tắt) nên lưu hash nội dung và bỏ qua phần không đổi, như `cache.py`/`manifest.py` của Graphify.
 
-## 7. Việc dọn dẹp còn tồn đọng (phát hiện khi rà soát)
+## 7. Phân vai công cụ & ghi chú bảo trì
 
-| Vấn đề | Chi tiết | Đề xuất |
+| Chủ đề | Chi tiết | Quy ước / Trạng thái |
 |---|---|---|
-| Trùng lặp | `Repos/freellmapi` và `API/freellmapi`; `Repos/lemo-opuscar` và `Skills/lemo-opuscar`; `Repos/taste-skill` và `Skills/taste-skill` | Giữ một bản, bản còn lại bỏ hoặc đổi thành submodule trỏ chung |
-| Chưa theo dõi git | `Repos/graphify`, `Repos/taste-skill`, `API/freellmapi` đang `??` | Thêm submodule (`git submodule add`) hoặc `.gitignore` |
-| Chồng lấn công cụ | `graphify`, `codegraph`, `supermemory` đều làm bộ nhớ/đồ thị | Chọn công cụ chính cho code, cho tài liệu, cho bộ nhớ hội thoại |
-| File rác | `Make-AI-video/engine/audio.py.bak`, `build.py.bak` | Xoá hoặc thêm `*.bak` vào `.gitignore` |
-| Submodule bị sửa | `Skills/antigravity-skills` và `ppt-master` hiện ở trạng thái `M` | Kiểm tra `git -C <path> status`; skill tự tạo đặt ngoài submodule vì nó tự sync từ upstream |
+| Phân vai đồ thị & bộ nhớ | `graphify`, `codegraph`, `supermemory` | `graphify`: bản đồ toàn repo + docs/media (`GRAPH_REPORT.md`, `wiki/`); `codegraph`: tra call-graph code nhanh; `HANDOFF.md` / `supermemory`: bộ nhớ phiên & bàn giao |
+| `lemo-opuscar` | `Repos/lemo-opuscar` và `Skills/lemo-opuscar` | **Không trùng** — `Repos/lemo-opuscar` là engine gốc, `Skills/lemo-opuscar` là custom skill wrapper (`SKILL.md` + scripts) |
+| Submodule `Skills/antigravity-skills` | Tự sync từ upstream (`chore(sync)`) | Skill tự tạo đặt trực tiếp trong `Skills/<ten-skill>` (ngoài submodule) để không bị ghi đè khi sync |
+| Đã dọn dẹp | `API/freellmapi`, `Repos/taste-skill`, `*.bak` | Đã xóa bản trùng/rác (giữ `Repos/freellmapi`, `Skills/taste-skill`), thêm `*.bak` vào `.gitignore` và đăng ký `Repos/graphify` vào `.gitmodules` |

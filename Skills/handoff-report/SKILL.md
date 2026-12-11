@@ -40,7 +40,7 @@ Quy tắc: không bao giờ viết `[EXTRACTED]` cho thứ chưa chạy/đọc t
 
 ## Kiểm tra độ tươi khi nhận bàn giao
 ```powershell
-powershell -File D:\AI\Skills\handoff-report\scripts\freshness.ps1 -BaseCommit <hash-trong-HANDOFF>
+powershell -NoProfile -File D:\AI\Skills\handoff-report\scripts\freshness.ps1 -BaseCommit <hash-trong-HANDOFF>
 ```
 Nếu có file đã đổi sau `Base commit` nằm trong mục Điểm nóng -> mọi mục liên quan hạ xuống `[INFERRED]` cho tới khi đọc lại.
 

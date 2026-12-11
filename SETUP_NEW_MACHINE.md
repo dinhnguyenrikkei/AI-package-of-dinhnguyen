@@ -1,6 +1,6 @@
 # Hướng dẫn cài đặt Workspace `AI` trên máy mới
 
-## 1. Clone toàn bộ mã nguồn & 33 repo con
+## 1. Clone toàn bộ mã nguồn & 34 repo con
 ```powershell
 git clone --recursive https://github.com/dinhnguyenrikkei/AI-package-of-dinhnguyen.git D:\AI
 ```
