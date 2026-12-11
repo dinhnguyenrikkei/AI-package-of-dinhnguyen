@@ -21,6 +21,7 @@ Copy / giải nén từ repo về thư mục cấu hình Gemini của user:
 Copy-Item "D:\AI\Skills\tin-hoc-cartoon" "$env:USERPROFILE\.gemini\config\skills\tin-hoc-cartoon" -Recurse -Force
 Copy-Item "D:\AI\Skills\lemo-opuscar" "$env:USERPROFILE\.gemini\config\skills\lemo-opuscar" -Recurse -Force
 Expand-Archive "D:\AI\Skills\motionsites-web-builder.zip" "$env:USERPROFILE\.gemini\config\skills" -Force
+Copy-Item "D:\AI\Skills\handoff-report" "$env:USERPROFILE\.gemini\config\skills\handoff-report" -Recurse -Force
 ```
 
 ---

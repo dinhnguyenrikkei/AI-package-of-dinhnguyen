@@ -28,6 +28,35 @@ Dưới đây là bảng tổng hợp tất cả tài nguyên hiện có trong w
 | [`Repos/impeccable`](file:///d:/AI/Repos/impeccable) | Đánh giá thiết kế | Các nguyên tắc và luật kiểm tra giao diện tự động cho các tác nhân lập trình. |
 | [`Repos/ecc`](file:///d:/AI/Repos/ecc) | Quy trình nâng cao | Khung phát triển tác nhân đa ngôn ngữ hỗ trợ quy trình công việc phức tạp của Claude. |
 | [`API/free-claude-code`](file:///d:/AI/API/free-claude-code) | Kết nối | Giao diện API miễn phí phục vụ kết nối với Claude. |
+| [`Repos/graphify`](file:///d:/AI/Repos/graphify) | Đồ thị tri thức | Biến code/tài liệu thành `graph.json` + `GRAPH_REPORT.md` + `wiki/`; code parse bằng AST (0 token LLM). Nguồn cảm hứng cho quy tắc index-first và skill `handoff-report`. |
+| [`Repos/codegraph`](file:///d:/AI/Repos/codegraph) | Đồ thị mã nguồn | Công cụ đồ thị code cho agent (`codegraph upgrade`). Chức năng chồng lấn với graphify - chọn một công cụ chính trước khi cài vào rule. |
+| [`Repos/agent-reach`](file:///d:/AI/Repos/agent-reach) | Công cụ agent | Công cụ cho agent (chưa xác minh chức năng chi tiết, xem README của repo). |
+| [`Repos/agent-skills`](file:///d:/AI/Repos/agent-skills) | Bộ kỹ năng | Bộ skill của Vercel (react-best-practices, composition-patterns, react-native-skills...). |
+| [`Repos/awesome-design-md`](file:///d:/AI/Repos/awesome-design-md) | Tham chiếu thiết kế | Các file `DESIGN.md` mẫu để bảo agent dựng giao diện theo phong cách có sẵn. |
+| [`Repos/awesome-design-skills`](file:///d:/AI/Repos/awesome-design-skills) | Tham chiếu thiết kế | Danh mục 67 skill hệ thống thiết kế cho công cụ agentic. |
+| [`Repos/awesome-free-llm-apis`](file:///d:/AI/Repos/awesome-free-llm-apis) | Tham chiếu API | Danh sách API LLM miễn phí. |
+| [`Repos/claude-code-playground`](file:///d:/AI/Repos/claude-code-playground) | Mẫu Claude Code | Các setup, skill và demo Claude Code từ Anthropic DevRel. |
+| [`Repos/claude-plugins-official`](file:///d:/AI/Repos/claude-plugins-official) | Plugin | Plugin chính thức của Anthropic và marketplace `claude-plugins-official`. |
+| [`Repos/claude-quickstarts`](file:///d:/AI/Repos/claude-quickstarts) | Mẫu dự án | Các dự án khởi đầu nhanh với Claude (kèm managed-agents). |
+| [`Repos/evondevKit`](file:///d:/AI/Repos/evondevKit) | Bộ công cụ | Bộ kit cho agent, có README tiếng Việt (chưa xác minh chi tiết). |
+| [`Repos/freellmapi`](file:///d:/AI/Repos/freellmapi) | Kết nối | Cổng OpenAI-compatible gộp nhiều nhà cung cấp LLM miễn phí. **Trùng với `API/freellmapi`**. |
+| [`Repos/launch-your-agent`](file:///d:/AI/Repos/launch-your-agent) | Kỹ năng | Skill Claude Code giúp founder kỹ thuật dựng sản phẩm trên Claude. |
+| [`Repos/lemo-opuscar`](file:///d:/AI/Repos/lemo-opuscar) | Hoạt hình | 99 phong cách phim cho agent. **Trùng với `Skills/lemo-opuscar`**. |
+| [`Repos/magic-mcp`](file:///d:/AI/Repos/magic-mcp) | MCP | Magic MCP (21st.dev) sinh UI component. |
+| [`Repos/modern-web-guidance`](file:///d:/AI/Repos/modern-web-guidance) | Tham chiếu web | Hướng dẫn web hiện đại từ các đội Chrome/Edge/Firefox/MDN. |
+| [`Repos/motionsites-claude-skill`](file:///d:/AI/Repos/motionsites-claude-skill) | Kỹ năng thiết kế | Skill dựng landing page điện ảnh. Liên quan `motionsites-web-builder`. |
+| [`Repos/PixelRAG`](file:///d:/AI/Repos/PixelRAG) | RAG | Retrieval-Augmented Generation (xem README của repo để biết phạm vi). |
+| [`Repos/playwright-cli`](file:///d:/AI/Repos/playwright-cli) | Công cụ | Playwright CLI kèm skills. |
+| [`Repos/prompt-eng-interactive-tutorial`](file:///d:/AI/Repos/prompt-eng-interactive-tutorial) | Học tập | Khoá tương tác về prompt engineering. |
+| [`Repos/SkillSpector`](file:///d:/AI/Repos/SkillSpector) | Bảo mật | Quét lỗ hổng/mẫu độc hại trong skill của agent. **Nên chạy trên `Skills/` trước khi cài skill mới.** |
+| [`Repos/taste-skill`](file:///d:/AI/Repos/taste-skill) | Kỹ năng | Bản taste-skill dạng Repos (chưa theo dõi git). **Trùng với `Skills/taste-skill`**. |
+| [`Skills/anthropics-skills`](file:///d:/AI/Skills/anthropics-skills) | Kỹ năng hệ thống | Triển khai skill của Anthropic (docx, pdf, pptx, xlsx...). |
+| [`Skills/claude-skills`](file:///d:/AI/Skills/claude-skills) | Kỹ năng | Bộ skill Claude cộng đồng. |
+| [`Skills/google-skills`](file:///d:/AI/Skills/google-skills) | Kỹ năng | Agent Skills cho các sản phẩm Google. |
+| [`Skills/HTML-skills`](file:///d:/AI/Skills/HTML-skills) | Kỹ năng | Skill làm việc với HTML. |
+| [`Skills/ui-ux-pro-max-skill`](file:///d:/AI/Skills/ui-ux-pro-max-skill) | Kỹ năng thiết kế | Trí tuệ thiết kế UI/UX đa nền tảng. |
+| [`Skills/tin-hoc-cartoon`](file:///d:/AI/Skills/tin-hoc-cartoon) | Kỹ năng tuỳ biến | Skill riêng cho pipeline video Tin học. |
+| [`Skills/handoff-report`](file:///d:/AI/Skills/handoff-report) | Kỹ năng tuỳ biến | **Mới.** Bản bàn giao có nhãn EXTRACTED/INFERRED, điểm nóng, kiểm tra độ tươi. |
 
 ---
 
@@ -203,3 +232,23 @@ Trong quá trình thiết lập thư mục `d:\AI`, các vấn đề trùng lặ
 *   **Tập tin `GEMINI.md`:** Nội dung tệp này trùng khớp với quy tắc hệ thống định tuyến kỹ năng (skill router) đã được nạp sẵn vào cấu hình của tác nhân (`user_rules`). Do đó, tệp này được giữ lại dưới dạng tham chiếu cấu hình tĩnh trong thư mục gốc nhưng không cần thiết phải đọc lại trong phiên làm việc.
 *   **Kỹ năng `taste-skill`:** Được tổ chức nhất quán trong thư mục [`Skills/taste-skill`](file:///d:/AI/Skills/taste-skill) thay vì đặt rải rác trong `Repos`, đảm bảo toàn bộ kỹ năng phụ trợ được quy tụ về một nơi duy nhất.
 *   **Kỹ năng hệ thống `antigravity-skills`:** Thư mục cục bộ tại [`Skills/antigravity-skills`](file:///d:/AI/Skills/antigravity-skills) chứa mã nguồn gốc của các kỹ năng đã được cài đặt toàn cục. Khi sử dụng hoặc sửa đổi kỹ năng, tác nhân cần chỉnh sửa ở cả hai nơi hoặc đồng bộ hóa từ thư mục này.
+
+---
+
+## 6. Quy ước rút ra từ Graphify (index-first, nhãn bằng chứng)
+
+1. **Index-first:** trước khi `grep` hoặc đọc hàng loạt file, mở file điều hướng của vùng đó (`BRAIN.md`, `README.md`, `GRAPH_REPORT.md`, `graph.json`, `findings.md`) và chỉ đọc đúng mục cần.
+2. **Nhãn bằng chứng:** mọi ghi nhớ dài hạn / bàn giao gắn `[EXTRACTED]` (đã đọc/chạy thật, kèm `file:line` hoặc lệnh), `[INFERRED]` (suy luận) hoặc `[AMBIGUOUS]`. Không nâng `[INFERRED]` thành sự thật khi chưa kiểm chứng.
+3. **WHY gắn với code:** quyết định thiết kế ghi bằng comment `# WHY:` / `# NOTE:` ngay tại code, để lần ngược từ bàn giao tới file.
+4. **Bàn giao cuối phiên:** dùng skill `@handoff-report` (mẫu: `Skills/handoff-report/templates/HANDOFF.md`) và ghi `Base commit` để phiên sau kiểm tra độ tươi.
+5. **Cache theo nội dung:** các pipeline tốn token (video, RAG, tóm tắt) nên lưu hash nội dung và bỏ qua phần không đổi, như `cache.py`/`manifest.py` của Graphify.
+
+## 7. Việc dọn dẹp còn tồn đọng (phát hiện khi rà soát)
+
+| Vấn đề | Chi tiết | Đề xuất |
+|---|---|---|
+| Trùng lặp | `Repos/freellmapi` và `API/freellmapi`; `Repos/lemo-opuscar` và `Skills/lemo-opuscar`; `Repos/taste-skill` và `Skills/taste-skill` | Giữ một bản, bản còn lại bỏ hoặc đổi thành submodule trỏ chung |
+| Chưa theo dõi git | `Repos/graphify`, `Repos/taste-skill`, `API/freellmapi` đang `??` | Thêm submodule (`git submodule add`) hoặc `.gitignore` |
+| Chồng lấn công cụ | `graphify`, `codegraph`, `supermemory` đều làm bộ nhớ/đồ thị | Chọn công cụ chính cho code, cho tài liệu, cho bộ nhớ hội thoại |
+| File rác | `Make-AI-video/engine/audio.py.bak`, `build.py.bak` | Xoá hoặc thêm `*.bak` vào `.gitignore` |
+| Submodule bị sửa | `Skills/antigravity-skills` và `ppt-master` hiện ở trạng thái `M` | Kiểm tra `git -C <path> status`; skill tự tạo đặt ngoài submodule vì nó tự sync từ upstream |

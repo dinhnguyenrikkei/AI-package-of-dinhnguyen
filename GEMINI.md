@@ -94,6 +94,7 @@ Người dùng có thể gọi skill bằng cách:
 | `@brainstorming` | brainstorm, khám phá ý tưởng |
 | `@writing-plans` | lập kế hoạch, spec, requirements |
 | `@planning-with-files` | complex task, multi-step, file-based plan |
+| `@handoff-report` | bàn giao, handoff, kết thúc phiên, chuyển việc cho agent khác |
 | `@executing-plans` | execute plan, thực thi kế hoạch |
 | `@using-git-worktrees` | git worktree, isolation |
 | `@verification-before-completion` | verify, kiểm tra trước khi xong |
@@ -123,6 +124,13 @@ Người dùng có thể gọi skill bằng cách:
 
 Skills được cài global tại: `~/.gemini/antigravity/skills/`
 Source gốc: `D:\AI\Skills\antigravity-skills\skills\`
+
+## Quy tắc bộ nhớ và điều hướng (always-on)
+
+1. **Index-first:** trước khi `grep` hoặc đọc nhiều file, đọc file điều hướng của vùng làm việc (`BRAIN.md`, `README.md`, `graphify-out/GRAPH_REPORT.md` nếu có, `findings.md`) và chỉ đọc đúng mục cần. Áp dụng cho cả subagent.
+2. **Nhãn bằng chứng:** khi ghi vào `findings.md`, memory dài hạn hoặc bàn giao, gắn `[EXTRACTED]` (đã đọc/chạy thật, kèm `file:line` hoặc lệnh), `[INFERRED]` (suy luận) hoặc `[AMBIGUOUS]`. Không coi `[INFERRED]` của phiên trước là sự thật.
+3. **Bàn giao:** cuối phiên dài hoặc khi giao việc, dùng `@handoff-report` và ghi `Base commit`. Nhận bàn giao cũ thì chạy `Skills/handoff-report/scripts/freshness.ps1` trước.
+4. **WHY gắn code:** quyết định thiết kế ghi bằng `# WHY:` / `# NOTE:` tại code.
 
 ## Quy tắc tiết kiệm token
 
