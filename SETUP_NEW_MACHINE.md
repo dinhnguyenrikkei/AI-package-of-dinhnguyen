@@ -24,6 +24,17 @@ Expand-Archive "D:\AI\Skills\motionsites-web-builder.zip" "$env:USERPROFILE\.gem
 Copy-Item "D:\AI\Skills\handoff-report" "$env:USERPROFILE\.gemini\config\skills\handoff-report" -Recurse -Force
 ```
 
+**CLI-Anything** (`Repos/CLI-Anything`, submodule): skill `cli-anything` (tạo CLI cho phần mềm/repo chưa có) và `cli-hub-meta-skill` (tìm CLI có sẵn), cùng lệnh `cli-hub`:
+```powershell
+$R = "D:\AI\Repos\CLI-Anything"
+foreach ($d in "$env:USERPROFILE\.claude\skills", "$env:USERPROFILE\.codex\skills", "$env:USERPROFILE\.agents\skills") {
+  New-Item -ItemType Directory -Force $d | Out-Null
+  Copy-Item "$R\codex-skill" "$d\cli-anything" -Recurse -Force
+  Copy-Item "$R\cli-hub-meta-skill" "$d\cli-hub-meta-skill" -Recurse -Force
+}
+uv tool install "$R\cli-hub"   # lệnh cli-hub: cli-hub list | cli-hub search <tên> | cli-hub install <tên>
+```
+
 ---
 
 ## 4. Cài môi trường cho từng engine

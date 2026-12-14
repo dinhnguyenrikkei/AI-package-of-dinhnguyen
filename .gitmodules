@@ -109,3 +109,6 @@
 [submodule "Repos/earshot"]
 	path = Repos/earshot
 	url = https://github.com/Leonxlnx/earshot
+[submodule "Repos/CLI-Anything"]
+	path = Repos/CLI-Anything
+	url = https://github.com/HKUDS/CLI-Anything.git

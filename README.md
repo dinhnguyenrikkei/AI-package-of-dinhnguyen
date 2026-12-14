@@ -260,3 +260,4 @@ Trong quá trình thiết lập thư mục `d:\AI`, các vấn đề trùng lặ
 | `lemo-opuscar` | `Repos/lemo-opuscar` và `Skills/lemo-opuscar` | **Không trùng** — `Repos/lemo-opuscar` là engine gốc, `Skills/lemo-opuscar` là custom skill wrapper (`SKILL.md` + scripts) |
 | Submodule `Skills/antigravity-skills` | Tự sync từ upstream (`chore(sync)`) | Skill tự tạo đặt trực tiếp trong `Skills/<ten-skill>` (ngoài submodule) để không bị ghi đè khi sync |
 | Đã dọn dẹp | `API/freellmapi`, `Repos/taste-skill`, `*.bak` | Đã xóa bản trùng/rác (giữ `Repos/freellmapi`, `Skills/taste-skill`), thêm `*.bak` vào `.gitignore` và đăng ký `Repos/graphify` vào `.gitmodules` |
+| CLI-Anything | `Repos/CLI-Anything` (submodule, HKUDS) | Skill `cli-anything` (bản gốc `codex-skill/`) + `cli-hub-meta-skill` cài cho Claude/Codex/`.agents`; lệnh `cli-hub` cài bằng `uv tool`. Cách cài lại: `SETUP_NEW_MACHINE.md` mục 3 |
