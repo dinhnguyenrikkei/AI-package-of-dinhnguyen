@@ -22,7 +22,23 @@ Copy-Item "D:\AI\Skills\tin-hoc-cartoon" "$env:USERPROFILE\.gemini\config\skills
 Copy-Item "D:\AI\Skills\lemo-opuscar" "$env:USERPROFILE\.gemini\config\skills\lemo-opuscar" -Recurse -Force
 Expand-Archive "D:\AI\Skills\motionsites-web-builder.zip" "$env:USERPROFILE\.gemini\config\skills" -Force
 Copy-Item "D:\AI\Skills\handoff-report" "$env:USERPROFILE\.gemini\config\skills\handoff-report" -Recurse -Force
+
+# Graphify (bản đồ mã nguồn) cho Antigravity + Claude Code + Agent-Skills
+uv tool install D:\AI\Repos\graphify
+graphify antigravity install; graphify install; graphify install --platform agents
+
+# CLI-Anything: cli-hub + skill cli-anything / cli-hub-meta-skill
+uv tool install D:\AI\Repos\CLI-Anything\cli-hub
+& D:\AI\Repos\CLI-Anything\codex-skill\scripts\install.ps1   # -> ~/.codex/skills/cli-anything
+foreach ($r in "$env:USERPROFILE\.gemini\config\skills","$env:USERPROFILE\.claude\skills","$env:USERPROFILE\.agents\skills") {
+  Copy-Item "$env:USERPROFILE\.codex\skills\cli-anything" "$r\cli-anything" -Recurse -Force
+  Copy-Item D:\AI\Repos\CLI-Anything\cli-hub-meta-skill "$r\cli-hub-meta-skill" -Recurse -Force
+}
+
+# Claude điều khiển Antigravity (qua agy CLI)
+Copy-Item D:\AI\Skills\antigravity-control "$env:USERPROFILE\.claude\skills\antigravity-control" -Recurse -Force
 ```
+*(Claude Code cần quyền `Bash(agy:*)` trong `~/.claude/settings.json` → `permissions.allow`; chạy `agy login` một lần nếu chưa đăng nhập.)*
 
 **CLI-Anything** (`Repos/CLI-Anything`, submodule): skill `cli-anything` (tạo CLI cho phần mềm/repo chưa có) và `cli-hub-meta-skill` (tìm CLI có sẵn), cùng lệnh `cli-hub`:
 ```powershell
