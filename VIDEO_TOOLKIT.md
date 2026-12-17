@@ -87,7 +87,7 @@ python $HOME\.claude\skills\ffmpeg-skill\scripts\check.py --platform tiktok --lu
 ```
 
 ```powershell
-python $HOME\.claude\skills\ffmpeg-skill\scripts\export.py --preset tiktok --max-mb 9.5 --no-normalize -o video_up.mp4 video.mp4
+python $HOME\.claude\skills\ffmpeg-skill\scripts\export.py --preset tiktok --max-mb 9.5 -o video_up.mp4 video.mp4
 ```
 
 ```powershell
@@ -98,7 +98,15 @@ Cập nhật công cụ về sau: `git -C D:\AI submodule update --remote Repos/
 
 ## 4. Đã kiểm tra trên laptop (17/12/2026)
 
-- ffmpeg-skill 4.40.18: `doctor` OK, có 94 khả năng. `check.py` chạy trên video #8: loudness −14,3 LUFS và true peak −1,4 dBTP đều PASS. Pixel format FAIL vì `finish.sh` xuất ra `yuvj420p` (xem skill để biết cách sửa).
+- ffmpeg-skill 4.40.18: `doctor` OK, có 94 khả năng. `check.py` chạy trên video #8: loudness −14,3 LUFS và true peak −1,4 dBTP đều PASS. Pixel format FAIL vì `finish.sh` cũ xuất ra `yuvj420p`; đã sửa bằng `LEMO_COLOR=bt709` (xem mục 5).
 - `export.py --preset tiktok --max-mb 9.5` tạo được bản 9,7 MB từ video #8.
 - Earshot 1.0.0: `doctor` không báo lỗi. `earshot make "a soft paper swipe, 300 ms"` tạo ra `swipe/paper`, dài 0,28 s, −16 LUFS, đầu ra sạch.
 - 19 skill HyperFrames, 10 skill Motion Skills, ffmpeg-skill, earshot và video-toolkit đã nằm trong `~/.claude/skills`.
+
+## 5. Dựng thử toàn quy trình (17/12/2026)
+
+- Đã sửa `finish.sh` ở tất cả dự án `D:\Video_AI\nhai-*`: bước mux chạy với `LEMO_COLOR=bt709`, nên video ra đúng `yuv420p` và nhãn màu bt709.
+- Bản thử `D:\Video_AI\nhai-test-toolkit` (chép từ #8):
+  - Thêm 3 tiếng lật giấy do Earshot tạo (`paper/page`) ở các mốc chuyển bước, rồi chạy `finish.sh` đầy đủ. Mất khoảng 10 phút cho 30,4 giây video.
+  - `check.py --platform tiktok` trên file gốc: 0 lỗi (yuv420p, bt709, −14,3 LUFS, −1,4 dBTP).
+  - `export.py --preset tiktok --max-mb 9.5` ra bản 9,3 MB, 0 lỗi. Phải để bật chuẩn hoá âm thanh (mặc định): khi tắt bằng `--no-normalize`, true peak lên −0,6 dB và bị FAIL.

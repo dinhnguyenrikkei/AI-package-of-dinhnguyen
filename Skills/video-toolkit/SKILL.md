@@ -30,15 +30,17 @@ Không trộn hai engine trong cùng một cảnh. Muốn ghép, render riêng t
   `python .../check.py --platform tiktok --lufs -14 --max-mb 10 video.mp4`
   Bảng PASS/WARN/FAIL gồm khung hình, fps, codec, pixel format, màu, dung lượng, LUFS, true peak. Riêng dòng "file size" FAIL với bản gốc là bình thường, vì bản gốc chỉ dùng cho TikTok. Phải kiểm tra lại bản `_up`.
 - **Bản tải lên dưới 10 MB** (cho file_upload của Chrome, YouTube, Facebook):
-  `python .../export.py --preset tiktok --max-mb 9.5 --no-normalize -o x_up.mp4 x.mp4`
-  Lưu ý: preset này đổi sang 30 fps. Muốn giữ 24 fps thì dùng lệnh x264 2-pass cũ, nhưng phải thêm `-pix_fmt yuv420p` và gắn nhãn màu bt709.
+  `python .../export.py --preset tiktok --max-mb 9.5 -o x_up.mp4 x.mp4`
+  Lưu ý: preset này đổi sang 30 fps. Đừng thêm `--no-normalize`: nếu bỏ bước chuẩn hoá, AAC 128k đẩy true peak lên −0,6 dB và check.py báo FAIL. Muốn giữ 24 fps thì dùng lệnh x264 2-pass cũ, nhưng phải thêm `-pix_fmt yuv420p` và gắn nhãn màu bt709.
 - Cắt, ghép, đổi tỉ lệ khung, tốc độ, cắt khoảng lặng (`silence.py`), phụ đề (`caption.py`), chuẩn hoá âm thanh (`loudness.py`), đóng khung hình (`freeze.py`, `grid.py`) để soát.
 - Với pipeline kênh, giữ nguyên `finish.sh`. Chỉ dùng ffmpeg-skill để kiểm tra file cuối và làm bản `_up`.
-- Đã biết (17/12/2026): `finish.sh` của các dự án nhai-* xuất ra `yuvj420p` với ma trận màu bt470bg, nên check.py báo FAIL pixel format. Sửa bằng cách thêm `-pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709` ở bước mux.
+- Ngày 17/12/2026 đã sửa `finish.sh` của mọi dự án nhai-*: bước mux nay chạy `LEMO_COLOR=bt709 sh core/render/mux.sh ...` để xuất `yuv420p` với nhãn màu bt709. Trước đó file ra `yuvj420p`, và check.py báo FAIL pixel format. Dự án mới chép từ dự án cũ phải giữ `LEMO_COLOR=bt709`.
 
 **Earshot** (lệnh `earshot`, venv `~/.venvs/earshot`, không cần khoá):
 - Hiệu ứng âm thanh mới mà `mix.py` chưa có: whoosh, tap, pop, tiếng giấy, bút, chuông thông báo, ambience…
 - Ví dụ: `earshot make "a paper swipe, 300 ms" -o sfx/swipe.wav`, `earshot make "a kalimba note in E" -o sfx/k.wav`. Viết yêu cầu bằng tiếng Anh. Dòng đầu của kết quả cho biết âm đã chọn, độ dài, LUFS và các lựa chọn khác (`--sound ID`).
+- Earshot có thể đoán nhầm. Ví dụ "a page of a book being turned" từng ra `back/turn`, trong khi âm đúng là `paper/page`. Luôn đọc dòng `also`; khi biết đúng ID thì chạy lại với `--sound family/name`.
+- Cách trộn vào `mix.py`: đọc wav, `resample_poly` về `SR`, chuẩn hoá, rồi `add(fol, x, t, gain≈0.2, pan)` trước phần narration. Xem mẫu ở `D:\Video_AI\nhai-test-toolkit\mix.py`.
 - Âm thanh do Earshot tạo là của mình, dùng được trên kênh. Đặt file vào thư mục dự án rồi trộn trong `mix.py`; giữ mục tiêu −14 LUFS.
 - `earshot llm` gửi âm thanh lên Gemini: KHÔNG dùng trừ khi người dùng cho phép và tự đặt khoá.
 - Không cài skill `real-sound`: skill đó cần bộ thu âm có bản quyền mà máy không có.
