@@ -35,6 +35,15 @@ foreach ($d in "$env:USERPROFILE\.claude\skills", "$env:USERPROFILE\.codex\skill
 uv tool install "$R\cli-hub"   # lệnh cli-hub: cli-hub list | cli-hub search <tên> | cli-hub install <tên>
 ```
 
+**Instagram agent skill** (`Repos/instagram-agent-skill`, submodule): 13 skill `ig-*` và mẫu giọng `voice.md`:
+```powershell
+$R = "D:\AI\Repos\instagram-agent-skill"
+Copy-Item "$R\skills\ig-*" "$env:USERPROFILE\.claude\skills\" -Recurse -Force
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\instagram" | Out-Null
+if (-not (Test-Path "$env:USERPROFILE\.claude\instagram\voice.md")) { Copy-Item "$R\templates\voice.md" "$env:USERPROFILE\.claude\instagram\voice.md" }
+# Chạy tool: python -X utf8 "$env:USERPROFILE\.claude\skills\ig-reel\hookscore.py" --hook "..."
+```
+
 ---
 
 ## 4. Cài môi trường cho từng engine

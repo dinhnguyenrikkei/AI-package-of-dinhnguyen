@@ -49,6 +49,7 @@ Dưới đây là bảng tổng hợp tất cả tài nguyên hiện có trong w
 | [`Repos/magic-mcp`](file:///d:/AI/Repos/magic-mcp) | MCP | Magic MCP (21st.dev) sinh UI component. |
 | [`Repos/modern-web-guidance`](file:///d:/AI/Repos/modern-web-guidance) | Tham chiếu web | Hướng dẫn web hiện đại từ các đội Chrome/Edge/Firefox/MDN. |
 | [`Repos/motionsites-claude-skill`](file:///d:/AI/Repos/motionsites-claude-skill) | Kỹ năng thiết kế | Skill dựng landing page điện ảnh. Liên quan `motionsites-web-builder`. |
+| [`Repos/instagram-agent-skill`](file:///d:/AI/Repos/instagram-agent-skill) | Kỹ năng mạng xã hội | 13 skill `ig-*` (reel, caption, carousel, story, viral, profile, plan, comment, reply, DM, repurpose, audit, human) + 6 tool Python. Đã cài vào `~/.claude/skills`. Trên Windows chạy tool bằng `python -X utf8` (không thì lỗi in tiếng Việt); bộ chấm điểm viết cho tiếng Anh, chấm câu tiếng Việt chỉ để tham khảo. |
 | [`Repos/PixelRAG`](file:///d:/AI/Repos/PixelRAG) | RAG | Retrieval-Augmented Generation (xem README của repo để biết phạm vi). |
 | [`Repos/playwright-cli`](file:///d:/AI/Repos/playwright-cli) | Công cụ | Playwright CLI kèm skills. |
 | [`Repos/prompt-eng-interactive-tutorial`](file:///d:/AI/Repos/prompt-eng-interactive-tutorial) | Học tập | Khoá tương tác về prompt engineering. |
@@ -94,6 +95,7 @@ Hệ thống sử dụng các kỹ năng đặc thù (skills) để giải quy�
 #### 📢 Content & Publishing
 | Skill | Từ khóa kích hoạt (Trigger keywords) |
 |---|---|
+| `/ig-reel`, `/ig-caption`, `/ig-carousel`, `/ig-story`, `/ig-viral`, `/ig-plan`, `/ig-profile`, `/ig-comment`, `/ig-reply`, `/ig-dm`, `/ig-repurpose`, `/ig-audit`, `/ig-human` | Instagram: kịch bản reel + chấm hook, caption, carousel, story, tìm reel đang lên, lịch tuần, chấm hồ sơ, bình luận/trả lời/DM, chuyển video dài thành reel, đọc insight, khử "giọng AI" |
 | `@baoyu-infographic` | infographic, visual summary, 信息图 |
 | `@baoyu-diagram` | diagram, flowchart, architecture, SVG |
 | `@baoyu-imagine` | generate image, AI image, draw |

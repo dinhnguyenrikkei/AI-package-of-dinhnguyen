@@ -112,3 +112,6 @@
 [submodule "Repos/CLI-Anything"]
 	path = Repos/CLI-Anything
 	url = https://github.com/HKUDS/CLI-Anything.git
+[submodule "Repos/instagram-agent-skill"]
+	path = Repos/instagram-agent-skill
+	url = https://github.com/Jakeschincariol/instagram-agent-skill.git
