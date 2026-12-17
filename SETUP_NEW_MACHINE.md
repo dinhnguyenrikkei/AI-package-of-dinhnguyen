@@ -1,6 +1,6 @@
 # Hướng dẫn cài đặt Workspace `AI` trên máy mới
 
-## 1. Clone toàn bộ mã nguồn & 34 repo con
+## 1. Clone toàn bộ mã nguồn & các repo con
 ```powershell
 git clone --recursive https://github.com/dinhnguyenrikkei/AI-package-of-dinhnguyen.git D:\AI
 ```
@@ -51,6 +51,12 @@ python D:\AI\Make-AI-video\engine\run_cartoon_batch.py build --lesson Lop_4/Bai_
 ```
 *(Xem thêm quy trình đầy đủ tại `Make-AI-video/PHUONG_AN_VAN_HANH.md` và `Make-AI-video/voices/README.md`.)*
 
+### C2. Bộ công cụ dựng video (HyperFrames, ffmpeg-skill, Earshot, Motion Skills)
+```powershell
+powershell -ExecutionPolicy Bypass -File D:\AI\scripts\install-video-tools.ps1
+```
+*(Chi tiết, cách dùng và kết quả kiểm tra: [`VIDEO_TOOLKIT.md`](VIDEO_TOOLKIT.md).)*
+
 ### D. FreeLLMAPI (`Repos/freellmapi`)
 ```powershell
 cd D:\AI\Repos\freellmapi
@@ -66,4 +72,5 @@ node server/dist/index.js
 ## 5. Dữ liệu ngoài GitHub (cần copy thủ công qua Drive/USB nếu muốn giữ)
 - `D:\AI\Make-AI-video\Tin_hoc\` *(kho 89 bài học, `lesson.json`, 178 video đã render — đang bị `.gitignore` loại trừ).*
 - `D:\AI\Repos\freellmapi\.env` và `D:\AI\Repos\freellmapi\server\data\freeapi.db` *(nếu muốn mang nguyên bộ API key đã lưu sang máy mới).*
+- `D:\Video_AI\` *(các dự án video kênh Nguyên học AI: dự án mẫu `nhai-01-notebooklm`, video #1–#8, brand. Không nằm trong repo này).*
 - 4 thư mục tải rời trong `Repos/`: `ecc`, `impeccable`, `open-notebook`, `supermemory`.

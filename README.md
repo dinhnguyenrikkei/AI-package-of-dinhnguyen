@@ -22,6 +22,10 @@ Dưới đây là bảng tổng hợp tất cả tài nguyên hiện có trong w
 | [`Make-AI-video/MoneyPrinterTurbo`](file:///d:/AI/Make-AI-video/MoneyPrinterTurbo) | Sản xuất video | Tự động tạo video từ văn bản/chủ đề sử dụng AI (MoneyPrinterTurbo). |
 | [`Repos/html-video`](file:///d:/AI/Repos/html-video) | Sản xuất video | Bản fork riêng: HTML → MP4, TTS tiếng Việt (VieNeu/Gemini/edge-tts). Đọc `BRAIN.md` trước khi render. |
 | [`Repos/hyperframes`](file:///d:/AI/Repos/hyperframes) | Sản xuất video | Framework HTML/CSS → video MP4 kèm bộ skill cho agent. |
+| [`Repos/ffmpeg-skill`](file:///d:/AI/Repos/ffmpeg-skill) | Sản xuất video | **Mới.** 41 công cụ ffmpeg tại máy: cắt, ghép, phụ đề, loudness, kiểm tra trước khi đăng (`check.py`), xuất theo nền tảng. Không cần khoá. |
+| [`Repos/earshot`](file:///d:/AI/Repos/earshot) | Âm thanh | **Mới.** Tạo hiệu ứng âm thanh từ mô tả bằng chữ, chạy offline (venv `~/.venvs/earshot`). |
+| [`Repos/motion-skills`](file:///d:/AI/Repos/motion-skills) | Kỹ năng chuyển động | **Mới.** 10 skill của iArt: animation-principles, motion-art-direction, chart-animation, lower-thirds, remotion-video… Chỉ dùng phần skill, không dùng dịch vụ iArt trả phí. |
+| [`Skills/video-toolkit`](file:///d:/AI/Skills/video-toolkit) | Kỹ năng tuỳ biến | **Mới.** Skill định tuyến: việc video nào dùng công cụ nào. Hướng dẫn cài: [`VIDEO_TOOLKIT.md`](VIDEO_TOOLKIT.md). |
 | [`ppt-master`](file:///d:/AI/ppt-master) | Trình chiếu | Quy trình AI tạo file PPTX chỉnh sửa được, theo template và brand. |
 | [`Repos/supermemory`](file:///d:/AI/Repos/supermemory) | Bộ nhớ ngoài | Cơ chế quản lý bộ nhớ và ngữ cảnh nâng cao cho các tác nhân AI. |
 | [`Repos/open-notebook`](file:///d:/AI/Repos/open-notebook) | Phân tích tài liệu | Giải pháp nguồn mở thay thế cho NotebookLM để hỏi đáp và tóm tắt dựa trên tài liệu tải lên. |
@@ -84,6 +88,7 @@ Hệ thống sử dụng các kỹ năng đặc thù (skills) để giải quy�
 | `@brand-guidelines` | Anthropic brand, logo, brand colors |
 | `@slack-gif-creator` | GIF, Slack animation |
 | `@remotion` | video in React, Remotion |
+| `@video-toolkit` | **ĐỌC TRƯỚC** mọi việc video: làm video, dựng, cắt, phụ đề, âm thanh, kiểm tra trước khi đăng |
 | `@web-design-guidelines` | UI review, accessibility audit, UX check |
 
 #### 📢 Content & Publishing
@@ -217,7 +222,11 @@ Khi giải quyết một vấn đề, tác nhân cần ưu tiên mở rộng tí
 *   **Nhận diện hình ảnh:** Thư mục `OCR` (PaddleOCR) hiện chưa có trên máy; khi cần trích xuất chữ từ ảnh hoặc bản quét, dùng `markitdown` hoặc cài lại PaddleOCR.
 
 ### Sản xuất nội dung và video (Content & video creation)
-*   **Quy trình:** Khi được yêu cầu tạo các tài liệu học tập hoặc video ngắn, kết hợp `Make-AI-video/MoneyPrinterTurbo` với các công cụ tạo kịch bản từ các mô hình ngôn ngữ lớn để tự động hóa quy trình sản xuất video.
+*   **Quy trình:** Mọi việc video đều đọc skill `@video-toolkit` trước (`Skills/video-toolkit/SKILL.md`). Tóm tắt:
+    * Kênh Nguyên học AI dùng Lemo-Opuscar `ipad-sketch`; video Tin học dùng `@tin-hoc-cartoon`; video khác dùng HyperFrames.
+    * Kiểm tra và xuất file dùng `ffmpeg-skill`, hiệu ứng âm thanh dùng Earshot, nhịp chuyển động dùng Motion Skills.
+    * MoneyPrinterTurbo chỉ là phương án cũ, người dùng đã chê chất lượng.
+    * Cài đặt: [`VIDEO_TOOLKIT.md`](VIDEO_TOOLKIT.md).
 *   **Hình ảnh minh họa:** Dùng công cụ tạo ảnh hoặc kỹ năng `@baoyu-imagine` để chèn hình ảnh thực tế, tránh dùng ảnh giả lập hay hình giữ chỗ (placeholders).
 
 ### Nghiên cứu và hỏi đáp tài liệu lớn (Research & Q&A)
