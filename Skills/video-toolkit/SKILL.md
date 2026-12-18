@@ -12,7 +12,8 @@ Bộ công cụ nằm trong `D:\AI` (repo AI-package-of-dinhnguyen). Cài bằng
 
 | Tình huống | Dùng | Ghi chú |
 |---|---|---|
-| Video kênh **Nguyên học AI** (mẹo AI, dọc 9:16, phong cách vẽ iPad) | **Lemo-Opuscar** `ipad-sketch`, chép từ dự án mẫu `D:\Video_AI\nhai-01-notebooklm` (hoặc số mới nhất) | Bắt buộc. Không đổi sang HyperFrames/Remotion cho kênh này. Quy trình: `lines.json` → `voice.py` → `tools/cues.py` → `tools/page.js` → `assemble.py` → `mix.py` → `sh tools/finish.sh` |
+| Video kênh **Nguyên học AI** từ **#9** trở đi (mẹo AI, dọc 9:16, phong cách "Màn hình sống") | **Lemo-Opuscar** `living-screencast` (đọc `styles/living-screencast/STYLE.md`), chép từ dự án mẫu `D:\Video_AI\nhai-style-screencast` (hoặc số mới nhất) | Bắt buộc từ 18/12/2026. Không đổi sang HyperFrames/Remotion. 1080×1920, 30 fps. Giao diện vẽ lại bằng HTML; linh vật là robot pixel màu cam của kênh (KHÔNG dùng Clawd của Anthropic trong bản demo); con trỏ là người dùng, không có bàn tay; giao diện chat chung chung, không giả thương hiệu ChatGPT/Gemini. Quy trình: giọng (VieNeu + `voice/cues.json`) → `index.html` (`render(t)`, `DUR`, `EV`, `READY`) → `node core/render/events.mjs` → `sh tools/render_chunks.sh` → `mix.py` → `sh tools/finish.sh`. Chú ý phụ đề không đè lên cửa sổ đang trượt vào |
+| Video kênh Nguyên học AI **#1–#8** (sửa lại bản cũ) | Lemo-Opuscar `ipad-sketch`, dự án `D:\Video_AI\nhai-0N-*` | Chỉ dùng khi sửa video cũ |
 | Bài giảng **Tin học** khối 3–8 dạng hoạt hình | Skill `tin-hoc-cartoon` (cũng chạy Lemo-Opuscar) | |
 | Video từ HTML có giọng Việt, khi người dùng nói "html-video" | `Repos/html-video` (đọc `BRAIN.md`) | TTS VieNeu/edge-tts |
 | Mọi video khác: promo, slideshow, giải thích chung, phụ đề động, website → video, video sản phẩm | **HyperFrames** (skill `hyperframes`, rồi skill con mà nó trỏ tới) | Mặc định cho việc không thuộc hai dòng trên |

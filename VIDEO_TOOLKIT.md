@@ -6,7 +6,7 @@ Cập nhật 17/12/2026. Tài liệu này dành cho người. Agent đọc skill
 
 | Công cụ | Nằm ở | Làm gì | Khoá API / phí |
 |---|---|---|---|
-| **Lemo-Opuscar** (đã có từ trước) | `Repos/lemo-opuscar`, `Skills/lemo-opuscar` | Engine vẽ của kênh Nguyên học AI (phong cách `ipad-sketch`) và video Tin học | Không |
+| **Lemo-Opuscar** (đã có từ trước) | `Repos/lemo-opuscar`, `Skills/lemo-opuscar` | Engine vẽ của kênh Nguyên học AI (từ video #9: phong cách `living-screencast` "Màn hình sống"; #1–#8: `ipad-sketch`) và video Tin học | Không |
 | **HyperFrames** (đã có từ trước) | `Repos/hyperframes` | Dựng video từ HTML/CSS. Có 19 skill: slideshow, phụ đề động, video giải thích, website thành video… | Không |
 | **html-video** (đã có từ trước) | `Repos/html-video` | Bản fork riêng: HTML → MP4 với giọng Việt | Không |
 | **ffmpeg-skill** (mới) | `Repos/ffmpeg-skill` | 41 công cụ ffmpeg chạy tại máy: cắt, ghép, phụ đề, loudness, **kiểm tra trước khi đăng**, xuất theo nền tảng | Không |
@@ -72,7 +72,7 @@ Chỉ cần nói với agent như bình thường ("làm video #9", "thêm tiế
 
 | Việc | Công cụ |
 |---|---|
-| Video kênh Nguyên học AI | Lemo-Opuscar theo dự án mẫu (không đổi engine) |
+| Video kênh Nguyên học AI | Lemo-Opuscar `living-screencast`, dự án mẫu `D:\Video_AI\nhai-style-screencast` (không đổi engine) |
 | Video Tin học | skill `tin-hoc-cartoon` |
 | Video khác (promo, slideshow, phụ đề động…) | HyperFrames |
 | Biểu đồ, số liệu chuyển động | `chart-animation`, `animated-infographic` |
